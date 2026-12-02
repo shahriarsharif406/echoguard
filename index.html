@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>EchoGuard — Was that really them?</title>
+<meta name="description" content="Free, private AI check for cloned-voice scam calls. Runs fully in your browser." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%2300c2a8'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23ff4f81'/%3E%3C/svg%3E" />
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="fallback-bg" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="brand"><span class="dot"></span>EchoGuard</div>
+  <div class="privacy" title="Audio is analysed inside your browser and never uploaded">🔒 On-device · nothing uploaded</div>
+</header>
+
+<main class="hero">
+  <h1>Was that <em>really</em> them?</h1>
+  <p class="sub">Check a suspicious call for a cloned voice and scam pressure — in seconds.</p>
+</main>
+
+<section class="dock" aria-label="EchoGuard controls">
+  <nav class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="voice">1 · Voice</button>
+    <button role="tab" aria-selected="false" data-tab="words">2 · Words</button>
+    <button role="tab" aria-selected="false" data-tab="code">3 · Family code</button>
+  </nav>
+
+  <div class="pane" id="pane-voice">
+    <div class="row">
+      <button class="btn primary" id="recBtn">● Record</button>
+      <label class="btn ghost" for="fileIn">Upload audio</label>
+      <input id="fileIn" type="file" accept="audio/*,video/*" hidden />
+    </div>
+    <p class="hint" id="voiceStatus">Record up to 12 s of the caller's voice, or upload a voicemail.</p>
+    <audio id="player" controls hidden></audio>
+  </div>
+
+  <div class="pane" id="pane-words" hidden>
+    <textarea id="words" rows="3" placeholder="Type or paste what the caller said…"></textarea>
+    <div class="row">
+      <button class="btn primary" id="wordsBtn">Check the words</button>
+      <button class="btn ghost" id="sampleBtn">Try a sample</button>
+    </div>
+  </div>
+
+  <div class="pane" id="pane-code" hidden>
+    <div class="code" id="codeBox" aria-live="polite">—</div>
+    <div class="row">
+      <button class="btn primary" id="codeBtn">New family code</button>
+      <button class="btn ghost" id="copyBtn">Copy</button>
+    </div>
+    <p class="hint">Agree on it in person. A cloned voice cannot know it — always ask.</p>
+  </div>
+</section>
+
+<aside class="result" id="result" hidden aria-live="polite">
+  <div class="meter"><div class="meter-fill" id="meterFill"></div></div>
+  <div class="verdict" id="verdict"></div>
+  <ul class="why" id="why"></ul>
+  <ol class="do" id="doList"></ol>
+  <button class="x" id="closeRes" aria-label="Close result">×</button>
+</aside>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
