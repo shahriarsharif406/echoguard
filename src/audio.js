@@ -58,7 +58,8 @@ async function getClassifier(onProgress) {
     const { pipeline, env } = await import('@huggingface/transformers');
     env.allowLocalModels = false;
     const opts = { progress_callback: p => p.status === 'progress' && onProgress?.(Math.round(p.progress || 0)) };
-    return await pipeline('audio-classification', MODEL_ID, { ...opts, dtype: 'fp32' });
+    try { return await pipeline('audio-classification', MODEL_ID, { ...opts, dtype: 'q4' }); }
+    catch (e) { console.warn('q4 failed', e); return await pipeline('audio-classification', MODEL_ID, { ...opts, dtype: 'fp32' }); }
   })();
   return clfPromise;
 }
@@ -76,7 +77,7 @@ export async function modelCheck(pcm, onProgress) {
     }
     if (!scores.length) return { ok: false, reason: 'clip too short' };
     return { ok: true, p: scores.reduce((a, b) => a + b, 0) / scores.length };
-  } catch (e) { return { ok: false, reason: String(e.message || e) }; }
+  } catch (e) { console.warn('model error', e); return { ok: false, reason: String((e && e.message) || e) }; }
 }
 
 export function startMeter(stream, onLevel) {

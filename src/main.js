@@ -35,7 +35,7 @@ async function runVoice(blob) {
     const a = await decodeTo16k(blob);
     if (a.duration < 2) throw new Error('Clip too short — please give at least 3 seconds of speech.');
     const cues = forensicCues(a.raw, a.rawRate);
-    const m = await modelCheck(a.pcm, pct => $('voiceStatus').textContent = `Loading AI model… ${pct}%`);
+    const m = await modelCheck(a.pcm, pct => $('voiceStatus').textContent = `Loading AI model (~90 MB, first time only)… ${pct}%`);
     st.voice = { cues, model: m, duration: a.duration };
     $('voiceStatus').textContent = m.ok ? 'Done. See the result.' : 'Done (basic mode — AI model unavailable offline).';
   } catch (e) { st.voice = null; $('voiceStatus').textContent = e.message || 'Could not read that audio.'; }
