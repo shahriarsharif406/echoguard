@@ -62,7 +62,7 @@ function show() {
   let vs = 0, why = [];
   if (v) {
     if (v.model.ok) { vs = 0.75 * v.model.p + 0.25 * v.cues.score; why.push(`AI voice model: ${Math.round(v.model.p * 100)}% chance this voice is synthetic`); }
-    else { vs = v.cues.score * 0.7; why.push('Basic acoustic check only (AI model could not load)'); }
+    else { vs = v.cues.score * 0.7; why.push('Basic acoustic check only (AI model could not run)'); console.warn('model:', v.model.reason); window.__modelErr = v.model.reason; }
     v.cues.cues.forEach(c => why.push(c));
   }
   const ws = w ? w.score : 0;

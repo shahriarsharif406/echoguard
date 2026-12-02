@@ -58,8 +58,7 @@ async function getClassifier(onProgress) {
     const { pipeline, env } = await import('@huggingface/transformers');
     env.allowLocalModels = false;
     const opts = { progress_callback: p => p.status === 'progress' && onProgress?.(Math.round(p.progress || 0)) };
-    try { return await pipeline('audio-classification', MODEL_ID, opts); }
-    catch { return await pipeline('audio-classification', MODEL_ID, { ...opts, dtype: 'q8' }); }
+    return await pipeline('audio-classification', MODEL_ID, { ...opts, dtype: 'fp32' });
   })();
   return clfPromise;
 }
